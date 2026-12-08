@@ -388,6 +388,8 @@ input[type=range].seek:focus-visible{outline:3px solid var(--secondary);outline-
 
 /* ---- Round 10: footer brand, one section gap, one left edge, lead measure ---- */
 .home .lead--after { max-width: none; text-wrap: balance; }
+/* The wall spans the screen and carries its own inner padding, like every painted surface. */
+.home .wall { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
 .home .wall { padding-bottom: 0; }
 .home .wall + .block { padding-top: var(--s7); }
 .faq { max-width: none; margin: 0; }
