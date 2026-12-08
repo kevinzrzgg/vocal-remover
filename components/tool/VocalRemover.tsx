@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ChangeEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ChangeEvent, type FormEvent } from "react";
 import { reduceToWav, ReductionError, type ReductionResult, type Stage, type StemName } from "@/lib/vocal-dsp";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -67,7 +67,15 @@ export default function VocalRemover({ language = "en" }: Props) {
   useEffect(() => () => revoke(), [revoke]);
 
   const stop = useCallback(() => {
-    audioRef.current?.pause();
+    // Detach the old clip fully, so no late event of its own touches the new one's position or state.
+    const old = audioRef.current;
+    if (old) {
+      old.onended = null; old.ontimeupdate = null; old.onloadedmetadata = null; old.onloadeddata = null;
+      old.pause();
+      old.removeAttribute("src");
+      old.load();
+      audioRef.current = null;
+    }
     setPlaying(null);
   }, []);
 
@@ -223,9 +231,10 @@ export default function VocalRemover({ language = "en" }: Props) {
     stop();
     const a = new Audio(src);
     audioRef.current = a;
-    a.onloadedmetadata = () => {
-      setSeekable(true);
-      void a.play();
+    a.onloadedmetadata = () => setSeekable(true);
+    // A play started before a large clip is loaded can be interrupted by the load itself; start it again once.
+    a.onloadeddata = () => {
+      if (audioRef.current === a && a.paused) void a.play().catch(() => {});
     };
     a.ontimeupdate = () => setPos(a.currentTime / (a.duration || 1));
     a.onended = () => {
@@ -233,14 +242,17 @@ export default function VocalRemover({ language = "en" }: Props) {
       setPos(0);
     };
     setPlaying(which);
-    void a.play().catch(() => setPlaying(null));
+    setPos(0);
+    // One play call from the click itself: a second call on load interrupts the first in WebKit.
+    a.play().catch(() => { if (audioRef.current === a) setPlaying(null); });
   };
 
-  const seek = (e: ChangeEvent<HTMLInputElement>) => {
+  const seek = (e: ChangeEvent<HTMLInputElement> | FormEvent<HTMLInputElement>) => {
     const a = audioRef.current;
+    const v = Number((e.target as HTMLInputElement).value);
+    setPos(v);
     if (!a || !a.duration) return;
-    a.currentTime = Number(e.target.value) * a.duration;
-    setPos(Number(e.target.value));
+    a.currentTime = v * a.duration;
   };
 
   const downloadName = (stem: StemName) => `${(title || "song").replace(/\.[^.]+$/, "")}-${stem}.wav`;
@@ -292,9 +304,12 @@ export default function VocalRemover({ language = "en" }: Props) {
           >
             {state === "working" ? ui.toolStageWriting : !file ? ui.toolPrimaryNotReady : state === "done" ? ui.toolPrimaryAgain : ui.toolPrimaryRun}
           </button>
-          <button type="button" className="qlink" onClick={hearExample}>
+          <button type="button" className="qlink" data-shipsite-example onClick={hearExample}>
             {ui.exampleLink}
           </button>
+          <a className="credit" href={ui.exampleCreditHref} target="_blank" rel="noopener noreferrer" data-shipsite-example-credit>
+            {ui.exampleBy}
+          </a>
         </div>
       </div>
       <p className="fine">
@@ -372,7 +387,7 @@ export default function VocalRemover({ language = "en" }: Props) {
                   </div>
                 ))}
               </div>
-              <input className="seek" type="range" min={0} max={1} step={0.001} value={pos} aria-label={ui.seek} onChange={seek} disabled={!seekable} />
+              <input className="seek" type="range" min={0} max={1} step={0.001} value={pos} aria-label={ui.seek} onInput={seek} onChange={seek} disabled={!seekable} />
               <p className="fine">{ui.toolDoneNote}</p>
             </div>
           </>

@@ -77,7 +77,7 @@ const primary = {
   exampleLink: "Hear the example",
   exampleLoading: "Loading the example song",
   exampleTitle: "Goodbye To Spring",
-  exampleBy: "by Josh Woodward, CC BY 4.0",
+  exampleBy: "\"Goodbye to Spring\" by Josh Woodward, CC BY 4.0",
   exampleCreditHref: "https://www.joshwoodward.com/song/GoodbyeToSpring/",
   exampleNote: "A stereo demo by Josh Woodward (CC BY 4.0): hear the lead vocal drop and what the tool took out.",
 

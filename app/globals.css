@@ -388,8 +388,6 @@ input[type=range].seek:focus-visible{outline:3px solid var(--secondary);outline-
 
 /* ---- Round 10: footer brand, one section gap, one left edge, lead measure ---- */
 .home .lead--after { max-width: none; text-wrap: balance; }
-/* The wall spans the screen and carries its own inner padding, like every painted surface. */
-.home .wall { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
 .home .wall { padding-bottom: 0; }
 .home .wall + .block { padding-top: var(--s7); }
 .faq { max-width: none; margin: 0; }
@@ -398,6 +396,7 @@ input[type=range].seek:focus-visible{outline:3px solid var(--secondary);outline-
 .foot-brand { display: block; }
 .foot-brand p { margin-top: var(--s3); }
 .qlink{display:inline-flex;align-items:center;min-height:24px;color:var(--accent);background:none;border:0;padding:2px 0;font:500 16px/1.3 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tool .credit{display:inline-block;font-size:14px;line-height:1.4;color:var(--text-muted);text-decoration:underline;text-underline-offset:3px;padding-block:4px}.tool .credit:hover{color:var(--text)}
 .qlink:hover{color:var(--accent-deep)}
 .qlink:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;border-radius:4px}
 /* Round 11: the zone carries a visible choose button; the band under the tool is a padded note */

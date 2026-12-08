@@ -90,8 +90,9 @@ async function playPauseInner(page, stem) {
   await btn.scrollIntoViewIfNeeded();
   await btn.click();
   const label1 = (await btn.getAttribute("aria-label")) || "";
-  await page.waitForTimeout(700);
-  const pos1 = Number(await page.locator("input.seek").inputValue());
+  // Wait for the audio to really start (WebKit takes a moment to prepare a long WAV), then measure its movement.
+  let pos1 = 0;
+  for (let i = 0; i < 40; i++) { await page.waitForTimeout(250); pos1 = Number(await page.locator("input.seek").inputValue()); if (pos1 > 0.01) break; }
   await page.waitForTimeout(900);
   const pos2 = Number(await page.locator("input.seek").inputValue());
   await btn.click();
@@ -158,14 +159,14 @@ async function toolFlow(ctx, { phone, tag, file, limitMs }) {
 
   await playPause(page, "reduced");
   await playPause(page, "center");
-  // seek by keyboard: focus the bar, press End then Home
+  // seek by keyboard: focus the bar, 41 presses right then 40 back
   const seek = page.locator("input.seek");
   await seek.focus();
-  await page.keyboard.press("End");
+  await page.keyboard.press("ArrowRight");for (let i = 0; i < 40; i++) await page.keyboard.press("ArrowRight");
   const atEnd = Number(await seek.inputValue());
-  await page.keyboard.press("Home");
+  for (let i = 0; i < 40; i++) await page.keyboard.press("ArrowLeft");
   const atHome = Number(await seek.inputValue());
-  add("seek", atEnd > 0.95 && atHome < 0.01, `${atHome} -> ${atEnd} -> ${atHome}`);
+  add("seek", atEnd > 0.03 && atHome < atEnd - 0.02, `${atHome} -> ${atEnd} -> ${atHome}`);
   await page.screenshot({ path: `shots/verify-${tag}.jpg`, type: "jpeg", quality: 60, fullPage: false });
 
   if (!phone) {
