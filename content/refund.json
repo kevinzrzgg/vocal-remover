@@ -14,11 +14,11 @@
     {
       "id": "cancelling",
       "title": "Cancelling",
-      "body": "Cancel from [your account](/account/) at any time.",
+      "body": "Cancel at any time by [writing to us](/contact/).",
       "steps": [
         {
           "title": "Sign in",
-          "body": "Open [the sign-in page](/signin/) and sign in with Google."
+          "body": "[Write to us](/contact/) from the address you paid with."
         },
         {
           "title": "Press cancel",

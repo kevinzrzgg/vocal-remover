@@ -1,6 +1,6 @@
 {
   "title": "Vocal Remover privacy policy",
-  "description": "What Vocal Remover keeps (account and payment records) and what it never receives (your songs, which stay in your browser).",
+  "description": "What Vocal Remover keeps (messages and payment records) and what it never receives (your songs, which stay in your browser).",
   "h1": "Vocal Remover privacy policy",
   "heroText": "Your songs stay on your device: the reduction runs in your browser and the audio is not uploaded. This page lists the little the site does keep. [Back to the tool](/).",
   "ctas": [
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Account details",
-          "body": "When you [sign in](/signin/), your email address and the plan you hold are kept so your allowance can be counted."
+          "body": "When you buy a plan, your email address and the plan you hold are kept so your allowance can be counted."
         },
         {
           "title": "Payment records",
@@ -33,7 +33,7 @@
     {
       "id": "what-is-not-kept",
       "title": "What is not kept",
-      "body": "Audio never reaches the site's servers, so no song, result or copy of your file is held. Cookies are limited to staying signed in and are described on the [cookies page](/cookies/). To have your account or a message deleted, ask through the contact page."
+      "body": "Audio never reaches the site's servers, so no song, result or copy of your file is held. No cookies are needed for the tool, and the few a checkout may set are described on the [cookies page](/cookies/). To have a message deleted, ask through the contact page."
     },
     {
       "id": "your-files",

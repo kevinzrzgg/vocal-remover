@@ -1,34 +1,29 @@
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { Ctas, Faq, Section, Shell, type PageProps } from "./PageBits";
 import { rich } from "@/lib/rich";
-import type { Route, SiteConfig } from "@/lib/site-config";
-import type { PageContent } from "@/lib/content";
 
-/** A policy page: the policy's own words, read straight down one measure. */
-export function makeLegalPage(toTool: string) {
-  return function LegalPage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+/** One legal page: its title, what it says in sections, and the way back to the tool. */
+function LegalPage(back: string) {
+  return function Page(props: PageProps) {
+    const { content } = props;
     return (
-      <>
-        <SiteHeader config={config} path={route.path} />
-        <main id="main" className="legal">
-          <article className="wrap">
-            <h1>{content.h1}</h1>
-            <p className="lede">{rich(content.heroText)}</p>
-            {content.sections.map((s) => (
-              <section key={s.id} id={s.id}>
-                <h2>{s.title}</h2>
-                {s.body ? <p>{rich(s.body)}</p> : null}
-                {s.items?.length ? (
-                  <dl className="dl">
-                    {s.items.map((it) => (<div key={it.title}><dt>{it.title}</dt><dd>{rich(it.body)}</dd></div>))}
-                  </dl>
-                ) : null}
-              </section>
-            ))}
-            <p className="closing-link"><a className="btn" href="/">{toTool}</a></p>
-          </article>
-        </main>
-        <SiteFooter config={config} />
-      </>
+      <Shell props={props} className="inner legal">
+        <header className="page-head">
+          <h1>{content.h1}</h1>
+          <p className="lead">{rich(content.heroText)}</p>
+        </header>
+        {content.sections.map((s) => (
+          <Section key={s.id} s={s} />
+        ))}
+        <Faq faq={content.faq} />
+        <section className="block back">
+          <a className="btn btn-primary" href="/#tool">{back}</a>
+        </section>
+      </Shell>
     );
   };
 }
+
+export const PrivacyPage = LegalPage("Reduce a song's vocal now");
+export const TermsPage = LegalPage("Reduce a song's vocal now");
+export const CookiesPage = LegalPage("Reduce a song's vocal now");
+export const RefundPage = LegalPage("Reduce a song's vocal now");

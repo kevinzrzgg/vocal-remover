@@ -62,12 +62,16 @@ const primary = {
   stemCenter: "Center mix",
   stemOriginalHint: "As you gave it",
   stemReducedHint: "The song with the centered vocal turned down",
+  toolNoDownload: "No download",
+  toolOneChannel: "1 channel",
+  toolTwoChannels: "2 channels",
+  planComingSoon: "Coming soon",
   stemCenterHint: "What was taken out: mostly the lead vocal",
   play: "Play",
   pause: "Pause",
   seek: "Seek",
   download: "Download WAV",
-  toolDoneNote: "Both files are full length, as WAV. They stay on your device.",
+  toolDoneNote: "Both files are WAV, as long as your song, and stay on your device.",
 
   // Example
   exampleLink: "Hear the example",

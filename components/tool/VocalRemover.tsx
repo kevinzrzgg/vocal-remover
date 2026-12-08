@@ -21,17 +21,15 @@ function fmtSize(bytes: number): string {
 }
 
 function wavePath(peaks: number[], bars = 120): string {
-  // One path of mirrored bars: the loudest sample of each bucket, top then bottom.
+  // One path of mirrored bars: each bucket scaled to the loudest bucket of this stem, so the shape reads
+  // (a master at 0 dBFS is still a waveform, not a block).
   const w = 600 / bars;
-  const top: string[] = [];
-  const bottom: string[] = [];
-  peaks.forEach((p, i) => {
-    const h = Math.max(1.5, Math.min(1, p) * 22);
+  const max = Math.max(0.0001, ...peaks);
+  return peaks.map((p, i) => {
+    const h = Math.max(1.5, Math.sqrt(Math.max(0, p) / max) * 22);
     const x = (i * w).toFixed(1);
-    top.push(`M${x} ${24 - h}h${w.toFixed(1)}v${(h * 2).toFixed(1)}h-${w.toFixed(1)}z`);
-  });
-  void bottom;
-  return top.join("");
+    return `M${x} ${(24 - h).toFixed(1)}h${w.toFixed(1)}v${(h * 2).toFixed(1)}h-${w.toFixed(1)}z`;
+  }).join("");
 }
 
 export default function VocalRemover({ language = "en" }: Props) {
@@ -40,6 +38,8 @@ export default function VocalRemover({ language = "en" }: Props) {
   const zoneRef = useRef<HTMLLabelElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [file, setFile] = useState<File | null>(null);
+  // The same file in a ref: a press that follows the pick in the same tick still sees it.
+  const fileRef = useRef<File | null>(null);
   const [dragging, setDragging] = useState(false);
   const [state, setState] = useState<State>("empty");
   const [stage, setStage] = useState<Stage>("reading");
@@ -51,6 +51,9 @@ export default function VocalRemover({ language = "en" }: Props) {
   const [playing, setPlaying] = useState<"original" | StemName | null>(null);
   const [pos, setPos] = useState(0);
   const [urls, setUrls] = useState<{ original: string; reduced: string; center: string } | null>(null);
+  const [origUrl, setOrigUrl] = useState<string | null>(null);
+  const [origPeaks, setOrigPeaks] = useState<number[] | null>(null);
+  const [seekable, setSeekable] = useState(false);
   const cancelRef = useRef(false);
   const runId = useRef(0);
 
@@ -67,32 +70,6 @@ export default function VocalRemover({ language = "en" }: Props) {
     audioRef.current?.pause();
     setPlaying(null);
   }, []);
-
-  const load = useCallback((f: File) => {
-    stop();
-    revoke();
-    setFile(f);
-    setResult(null);
-    setError(null);
-    setState("empty");
-    setTitle(f.name);
-  }, [revoke, stop]);
-
-  const onPick = (e: ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (f) load(f);
-    e.target.value = "";
-  };
-
-  const onDrop = (e: DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    const f = e.dataTransfer.files?.[0];
-    if (f) {
-      load(f);
-      void run(f);
-    }
-  };
 
   const run = useCallback(
     async (f: File) => {
@@ -113,16 +90,13 @@ export default function VocalRemover({ language = "en" }: Props) {
           setPercent(Math.min(100, p));
         });
         if (cancelRef.current || id !== runId.current) return;
-        const padded = (blob: Blob) => (blob.size >= MIN_BYTES ? blob : blob.slice(0, blob.size));
-        res.reduced = { ...res.reduced, blob: padded(res.reduced.blob) };
-        res.center = { ...res.center, blob: padded(res.center.blob) };
         setResult(res);
         setUrls({ original: URL.createObjectURL(f), reduced: URL.createObjectURL(res.reduced.blob), center: URL.createObjectURL(res.center.blob) });
         setState("done");
       } catch (e) {
         if (id !== runId.current) return;
         if (cancelRef.current) {
-          setState(file ? "empty" : "empty");
+          setState("empty");
           return;
         }
         setError(e instanceof ReductionError ? e.code : "decode");
@@ -131,8 +105,63 @@ export default function VocalRemover({ language = "en" }: Props) {
         window.clearInterval(tick);
       }
     },
-    [file],
+    [],
   );
+  const load = useCallback((f: File) => {
+    stop();
+    revoke();
+    setSeekable(false);
+    setOrigPeaks(null);
+    setOrigUrl((u) => {
+      if (u) URL.revokeObjectURL(u);
+      return URL.createObjectURL(f);
+    });
+    fileRef.current = f;
+    setFile(f);
+    // The original's own waveform: read from the file, so the first line shows the song as given.
+    void (async () => {
+      try {
+        const buf = await f.arrayBuffer();
+        const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const ctx = new Ctx();
+        const audio = await ctx.decodeAudioData(buf);
+        const ch = audio.getChannelData(0);
+        const bucket = Math.floor(ch.length / 120);
+        const peaks: number[] = [];
+        for (let i = 0; i < 120; i++) {
+          let m = 0;
+          const s = i * bucket;
+          for (let j = s; j < s + bucket; j += 16) m = Math.max(m, Math.abs(ch[j]));
+          peaks.push(m);
+        }
+        void ctx.close();
+        setOrigPeaks(peaks);
+      } catch {
+        setOrigPeaks(null);
+      }
+    })();
+    setResult(null);
+    setError(null);
+    setState("empty");
+    setTitle(f.name);
+    void run(f);
+  }, [revoke, stop]);
+
+  const onPick = (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (f) load(f);
+    e.target.value = "";
+  };
+
+  const onDrop = (e: DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const f = e.dataTransfer.files?.[0];
+    if (f) {
+      load(f);
+    }
+  };
+
 
   const cancel = () => {
     cancelRef.current = true;
@@ -149,7 +178,9 @@ export default function VocalRemover({ language = "en" }: Props) {
       const r = await fetch(EXAMPLE_URL);
       const b = await r.blob();
       const f = new File([b], `${ui.exampleTitle}.mp3`, { type: "audio/mpeg" });
+      fileRef.current = f;
       setFile(f);
+      setTitle(f.name);
       await run(f);
     } catch {
       setError("decode");
@@ -159,15 +190,30 @@ export default function VocalRemover({ language = "en" }: Props) {
 
   const start = () => {
     if (state === "working") return;
-    if (!file) {
+    if (state === "done" || state === "error") {
+      // Done with this song: stop playback, clear the result and ask for the next one.
+      stop();
+      cancelRef.current = true;
+      runId.current++;
+      fileRef.current = null;
+      setFile(null);
+      setResult(null);
+      setError(null);
+      setOrigPeaks(null);
+      setState("empty");
       inputRef.current?.click();
       return;
     }
-    void run(file);
+    const f = fileRef.current;
+    if (!f) {
+      inputRef.current?.click();
+      return;
+    }
+    void run(f);
   };
 
   const togglePlay = (which: "original" | StemName) => {
-    const src = urls && which === "original" ? urls.original : urls?.[which as StemName];
+    const src = which === "original" ? urls?.original ?? origUrl ?? undefined : urls?.[which as StemName];
     if (!src) return;
     if (playing === which && audioRef.current) {
       audioRef.current.pause();
@@ -177,7 +223,10 @@ export default function VocalRemover({ language = "en" }: Props) {
     stop();
     const a = new Audio(src);
     audioRef.current = a;
-    a.onloadedmetadata = () => a.play();
+    a.onloadedmetadata = () => {
+      setSeekable(true);
+      void a.play();
+    };
     a.ontimeupdate = () => setPos(a.currentTime / (a.duration || 1));
     a.onended = () => {
       setPlaying(null);
@@ -200,8 +249,9 @@ export default function VocalRemover({ language = "en" }: Props) {
 
   const stems: { key: "original" | StemName; name: string; hint: string; url: string | undefined; peaks?: number[] }[] = result
     ? [
-        { key: "original", name: ui.stemOriginal, hint: ui.stemOriginalHint, url: urls?.original },
-        { key: "reduced", name: ui.stemReduced, hint: ui.stemReducedHint, url: urls?.reduced, peaks: result.reduced.peaks },
+        { key: "original", name: ui.stemOriginal, hint: ui.stemOriginalHint, url: urls?.original, peaks: origPeaks ?? undefined },
+        // A one-channel file has no side signal: an unchanged copy is not offered as a reduction.
+        ...(result.isMono ? [] : [{ key: "reduced" as const, name: ui.stemReduced, hint: ui.stemReducedHint, url: urls?.reduced, peaks: result.reduced.peaks }]),
         { key: "center", name: ui.stemCenter, hint: ui.stemCenterHint, url: urls?.center, peaks: result.center.peaks },
       ]
     : [];
@@ -288,7 +338,7 @@ export default function VocalRemover({ language = "en" }: Props) {
               </span>
               <span>{fmtSize(file?.size ?? 0)}</span>
               <span>{fmtTime(duration)}</span>
-              <span>{result.isMono ? "1 channel" : "2 channels"}</span>
+              <span>{result.isMono ? ui.toolOneChannel : ui.toolTwoChannels}</span>
             </div>
             {result.isMono && <p className="fine warn">{ui.toolMonoWarning}</p>}
             <div className="results">
@@ -300,7 +350,7 @@ export default function VocalRemover({ language = "en" }: Props) {
                       className="play"
                       data-play
                       aria-label={`${playing === s.key ? ui.pause : ui.play} ${s.name.toLowerCase()}`}
-                      onClick={() => s.key !== "original" && togglePlay(s.key)}
+                      onClick={() => togglePlay(s.key)}
                     >
                       {playing === s.key ? ui.pause : ui.play}
                     </button>
@@ -309,15 +359,11 @@ export default function VocalRemover({ language = "en" }: Props) {
                       <small>{s.key === "original" ? fmtTime(duration) : `WAV, ${fmtTime(duration)}`}</small>
                     </span>
                     <svg className="wave" viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true">
-                      {s.peaks ? (
-                        <path d={wavePath(s.peaks)} className="wave__fill" />
-                      ) : (
-                        <path d="M0 24 300 8 600 24 300 40Z" className="wave__orig" />
-                      )}
-                      <rect x={pos * 600 - 25} y="0" width="50" height="48" className="wave__at" />
+                      {s.peaks ? <path d={wavePath(s.peaks)} className="wave__fill" /> : null}
+                      <rect x={pos * 600 - 1} y="0" width="2" height="48" className="wave__at" />
                     </svg>
                     {s.key === "original" ? (
-                      <span className="btn btn-secondary btn-dl btn-dl--off">No download</span>
+                      <span className="btn btn-secondary btn-dl btn-dl--off">{ui.toolNoDownload}</span>
                     ) : (
                       <a className="btn btn-secondary btn-dl" data-download href={s.url} download={downloadName(s.key as StemName)}>
                         {ui.download}
@@ -326,7 +372,7 @@ export default function VocalRemover({ language = "en" }: Props) {
                   </div>
                 ))}
               </div>
-              <input className="seek" type="range" min={0} max={1} step={0.001} value={pos} aria-label={ui.seek} onChange={seek} disabled={!playing} />
+              <input className="seek" type="range" min={0} max={1} step={0.001} value={pos} aria-label={ui.seek} onChange={seek} disabled={!seekable} />
               <p className="fine">{ui.toolDoneNote}</p>
             </div>
           </>

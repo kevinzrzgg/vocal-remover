@@ -1,4 +1,5 @@
-import { BackToTool, Ctas, Faq, Section, Shell, buyHref, type PageProps } from "./PageBits";
+import { BackToTool, Faq, Section, Shell, type PageProps } from "./PageBits";
+import { uiStringsFor } from "@/lib/ui-strings";
 import { rich } from "@/lib/rich";
 
 /** Pricing: the pass (the cheapest way in), Practice and Batch side by side, each with its own checkout, then the table and the questions. */
@@ -19,7 +20,12 @@ const CARD_ROWS = ["Enhanced files", "Files per batch"];
 export function PricingPage(props: PageProps) {
   const { content } = props;
   const [plans, comparison, ...rest] = content.sections;
-  const buys = (content.ctas ?? []).filter((c) => c.action === "checkout");
+  const t = uiStringsFor(props.config.language || "en");
+  const buys = [
+    { id: "pass-7day", label: "The 7-Day Pass" },
+    { id: "practice", label: "Practice" },
+    { id: "batch", label: "Batch" },
+  ];
   const table = comparison?.table;
   const cell = (row: number, col: number) => table?.rows?.[row]?.cells?.[col];
   return (
@@ -33,13 +39,11 @@ export function PricingPage(props: PageProps) {
           <h2>{plans.title}</h2>
           {plans.body ? <div className="prose">{rich(plans.body)}</div> : null}
           <ul className="plans">
-            {CARD_ORDER.map((id, i) => {
-              const m = buys.find((b) => b.product === id);
-              const y = buys.find((b) => b.product === id + "-yearly");
+            {CARD_ORDER.map((id) => {
+              const m = buys.find((b) => b.id === id);
               if (!m) return null;
-              const bm = buyHref(m);
               const price = PLAN_PRICE[id] ?? { now: "", then: "", year: "" };
-              const name = m.label.replace(/^Get the /, "").replace(/^Get /, "");
+              const name = m.label;
               return (
                 <li className="plan" key={id}>
                   {id === "batch" ? <p className="plan-tag">Recommended</p> : null}
@@ -56,12 +60,8 @@ export function PricingPage(props: PageProps) {
                       </li>
                     ))}
                   </ul>
-                  <a className={i === 0 ? "btn btn-primary" : "btn"} href={bm.href} {...bm.attrs}>{m.label}</a>
-                  {y && price.year ? (
-                    <p className="plan-yearly">
-                      <a className="quiet-link" href={buyHref(y).href} {...buyHref(y).attrs}>{name} yearly · {price.year}</a>
-                    </p>
-                  ) : null}
+                  {price.year ? <p className="plan-yearly">{price.year}</p> : null}
+                  <span className="btn btn-secondary plan-soon" data-shipsite-soon={id}>{t.planComingSoon}</span>
                 </li>
               );
             })}

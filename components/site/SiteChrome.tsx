@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -12,7 +13,9 @@ const LINKS = [
   { label: "Contact", href: "/contact/" },
 ];
 
-export function SiteHeader({ config, path }: { config: SiteConfig; language?: string; path: string }) {
+export function SiteHeader({ config, path, currentPath }: { config: SiteConfig; language?: string; path?: string; currentPath?: string }) {
+  // The route the page was rendered for, corrected by the router when the visitor navigates in the app.
+  const here = usePathname() || currentPath || path || "/";
   const t = uiStringsFor(config.language || "en");
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -35,7 +38,7 @@ export function SiteHeader({ config, path }: { config: SiteConfig; language?: st
         </a>
         <nav id="site-nav" className="nav" aria-label={t.menuLabel} data-open={open}>
           {links.map((l) => (
-            <a key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>
+            <a key={l.href} href={l.href} aria-current={here === l.href ? "page" : undefined}>
               {l.label}
             </a>
           ))}

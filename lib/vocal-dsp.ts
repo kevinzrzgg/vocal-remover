@@ -100,7 +100,16 @@ export async function reduceToWav(
   const sr = buf.sampleRate;
   const L = buf.getChannelData(0);
   const R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L;
-  const isMono = buf.numberOfChannels < 2;
+  // A stereo file whose two channels are identical carries no side signal: it is one channel in two slots.
+  let diffEnergy = 0;
+  let energy = 0;
+  if (buf.numberOfChannels > 1) {
+    for (let i = 0; i < L.length; i += 7) {
+      diffEnergy += (L[i] - R[i]) ** 2;
+      energy += (L[i] + R[i]) ** 2;
+    }
+  }
+  const isMono = buf.numberOfChannels < 2 || diffEnergy < energy * 1e-8;
   const perFrame = 4;
   const dataBytes = frames * perFrame;
   const parts: Record<StemName, Uint8Array[]> = { reduced: [wavHeader(dataBytes, 2, sr)], center: [wavHeader(dataBytes, 2, sr)] };
@@ -159,7 +168,7 @@ export async function reduceToWav(
   const stem = (name: StemName): Stem => {
     const all = parts[name];
     const blob = new Blob(all as BlobPart[], { type: "audio/wav" });
-    return { blob, bytes: blob.size, peaks: peaks[name].map((p) => Math.min(1, p * 2)) };
+    return { blob, bytes: blob.size, peaks: peaks[name] };
   };
   return {
     sampleRate: sr,

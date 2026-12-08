@@ -33,7 +33,7 @@
     {
       "id": "paid-plans",
       "title": "Paid plans",
-      "body": "A plan is sold as described on the [pricing page](/pricing/) and charged by Stripe. A monthly or yearly plan renews until you cancel it from [your account](/account/); cancelling keeps the plan to the end of the period paid. The 7-Day Pass is a one-time purchase. Refunds follow the [refunds page](/refund/)."
+      "body": "A plan is sold as described on the [pricing page](/pricing/) and charged by Stripe. A monthly or yearly plan renews until you cancel it by [writing to us](/contact/); cancelling keeps the plan to the end of the period paid. The 7-Day Pass is a one-time purchase. Refunds follow the [refunds page](/refund/)."
     },
     {
       "id": "who-we-are",

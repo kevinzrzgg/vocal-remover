@@ -240,18 +240,6 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-06"
-    },
-    {
-      "path": "/signin/",
-      "contentKey": "signin",
-      "title": "Sign in to Vocal Remover",
-      "description": "Sign in to Vocal Remover to use a paid plan on any device and see what is left of your monthly files."
-    },
-    {
-      "path": "/account/",
-      "contentKey": "account",
-      "title": "Vocal Remover: your account, plan and billing",
-      "description": "Sign in to Vocal Remover to see the plan you are on, change it or cancel it. The tool itself works without an account."
     }
   ],
   "nav": [
@@ -633,54 +621,6 @@
           {
             "type": "prose",
             "source": "refunds"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/signin/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "cards",
-            "source": "what-sign-in-gives"
-          },
-          {
-            "type": "prose",
-            "source": "no-plan-yet"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/account/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "cards",
-            "source": "manage-your-plan"
-          },
-          {
-            "type": "steps",
-            "source": "before-you-sign-in"
           },
           {
             "type": "footer"

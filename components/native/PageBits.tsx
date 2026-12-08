@@ -6,11 +6,8 @@ import type { PageContent, PageSection } from "@/lib/content";
 
 export type PageProps = { route: Route; content: PageContent; config: SiteConfig };
 
-/** A buy link from the copy: action "checkout" goes to that plan's own checkout. */
+/** The copy's calls to action are links; this site launches free first and sells nothing today. */
 export function buyHref(c: { href: string; action?: string; product?: string }): { href: string; attrs: Record<string, string> } {
-  if (c.action === "checkout" && c.product) {
-    return { href: `/api/pay/checkout?plan=${encodeURIComponent(c.product)}`, attrs: { "data-shipsite-checkout": "", "data-product": c.product } };
-  }
   return { href: c.href, attrs: {} };
 }
 
@@ -112,8 +109,10 @@ export function Faq({ faq }: { faq: PageContent["faq"] }) {
 
 export function Shell({ props, className, children }: { props: PageProps; className: string; children: ReactNode }) {
   const { route, content, config } = props;
+  void content;
   return (
     <>
+      <a className="skip" href="#main">{uiSkip(config.language)}</a>
       <SiteHeader config={config} path={route.path} />
       <main id="main" className={className}>
         <article className="wrap">{children}</article>
@@ -123,11 +122,17 @@ export function Shell({ props, className, children }: { props: PageProps; classN
   );
 }
 
+function uiSkip(language?: string): string {
+  return uiStringsFor(language || "en").skipToContent;
+}
+
+import { uiStringsFor } from "@/lib/ui-strings";
+
 /** The page's last block: one action that says the tool's own verb and returns to it. */
 export function BackToTool({ label }: { label: string }) {
   return (
     <section className="block back">
-      <a className="btn btn-primary" href="/#tool">{label}</a>
+      <a className="btn btn-primary" href="#tool">{label}</a>
     </section>
   );
 }

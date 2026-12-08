@@ -209,7 +209,7 @@ table.data { width: 100%; border-collapse: collapse; font-size: 16px; }
 .tool[data-state=done] .dropzone,.tool[data-state=done] .progress,
 .tool[data-state=error] .results{display:none}
 .drop{display:grid;grid-template-columns:1fr auto;gap:var(--s5);align-items:center}
-.zone{border:2px dashed var(--accent);border-radius:var(--r-md);padding:var(--s6) var(--s5);display:flex;gap:var(--s5);align-items:center;background:#fdf7f8;min-height:160px;cursor:pointer;transition:border-color .15s,background .15s}
+.zone{border:2px dashed var(--accent);border-radius:var(--r-md);padding:var(--s6) var(--s5);display:flex;gap:var(--s5);align-items:center;background:#fdf7f8;min-height:120px;cursor:pointer;transition:border-color .15s,background .15s}
 .zone:hover{background:#fbeef0}
 .zone:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
 .zone.drag{border-style:solid;border-color:var(--secondary);background:#fdf1e3}
@@ -247,9 +247,9 @@ table.data { width: 100%; border-collapse: collapse; font-size: 16px; }
   .drop{grid-template-columns:1fr}
   .zone{padding:var(--s4);min-height:0;flex-direction:column;align-items:flex-start;text-align:left}
   .progress{grid-template-columns:1fr}
-  .stem{grid-template-columns:48px 1fr auto;grid-template-areas:"play name dl" "wave wave wave"}
+  .stem{grid-template-columns:48px minmax(0,1fr);grid-template-areas:"play name" "wave wave" "dl dl"}
   .stem>*:nth-child(1){grid-area:play}.stem>*:nth-child(2){grid-area:name}
-  .stem .wave{grid-area:wave}.stem .btn-dl{grid-area:dl;min-width:0;padding:0 14px}
+  .stem .wave{grid-area:wave}.stem .btn-dl{grid-area:dl;min-height:44px;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.bar i,.wave__fill{transition:none}.results{animation:none}}
 
@@ -343,7 +343,17 @@ table.data, .table-wrap table { width: 100%; border-collapse: collapse; font-siz
 .legal .prose { max-width: 76ch; }
 .closing { margin-top: var(--s7); }
 .foot .foot-title { position: static; margin: 0; }
-.wave__fill { transition: width 0.2s linear; }
+.wave{overflow:hidden}
+.wave__fill{fill:var(--accent)}
+[data-stem=center] .wave__fill{fill:var(--secondary)}
+.wave__orig{fill:none;stroke:var(--muted);stroke-width:1.5}
+.wave__at{fill:var(--ink)}
+input[type=range].seek{appearance:none;background:transparent;height:32px;cursor:pointer}
+input[type=range].seek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range].seek::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range].seek::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+input[type=range].seek::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+input[type=range].seek:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
 /* ---- Round 9 fixes: one section gap, one edge, readable measure, footer, tables ---- */
