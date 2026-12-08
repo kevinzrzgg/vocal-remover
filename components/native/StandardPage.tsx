@@ -15,7 +15,7 @@ const PLAN_NOTE: Record<string, string> = {
 };
 const CARD_ORDER = ["pass-7day", "practice", "batch"];
 const CARD_COL: Record<string, number> = { "pass-7day": 3, practice: 1, batch: 2 };
-const CARD_ROWS = ["Enhanced files", "Files per batch"];
+const CARD_ROWS = ["Enhanced files", "Songs per batch"];
 
 export function PricingPage(props: PageProps) {
   const { content } = props;
@@ -52,6 +52,7 @@ export function PricingPage(props: PageProps) {
                     <strong>{price.now}</strong>
                     <small>{price.then}</small>
                   </p>
+                  {price.year ? <p className="plan-yearly">{price.year} billed once a year for {name}.</p> : null}
                   <p className="plan-note">{PLAN_NOTE[id]}</p>
                   <ul className="plan-feats">
                     {CARD_ROWS.map((r, k) => (
@@ -60,7 +61,6 @@ export function PricingPage(props: PageProps) {
                       </li>
                     ))}
                   </ul>
-                  {price.year ? <p className="plan-yearly">{price.year}</p> : null}
                   <span className="btn btn-secondary plan-soon" data-shipsite-soon={id}>{t.planComingSoon}</span>
                 </li>
               );

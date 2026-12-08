@@ -262,8 +262,8 @@ export default function VocalRemover({ language = "en" }: Props) {
   const stems: { key: "original" | StemName; name: string; hint: string; url: string | undefined; peaks?: number[] }[] = result
     ? [
         { key: "original", name: ui.stemOriginal, hint: ui.stemOriginalHint, url: urls?.original, peaks: origPeaks ?? undefined },
-        // A one-channel file has no side signal: an unchanged copy is not offered as a reduction.
-        ...(result.isMono ? [] : [{ key: "reduced" as const, name: ui.stemReduced, hint: ui.stemReducedHint, url: urls?.reduced, peaks: result.reduced.peaks }]),
+        // A one-channel file has no side signal, so this stem is silence: it is still offered, and its hint says so.
+        { key: "reduced", name: ui.stemReduced, hint: result.isMono ? ui.stemReducedMonoHint : ui.stemReducedHint, url: urls?.reduced, peaks: result.reduced.peaks },
         { key: "center", name: ui.stemCenter, hint: ui.stemCenterHint, url: urls?.center, peaks: result.center.peaks },
       ]
     : [];
