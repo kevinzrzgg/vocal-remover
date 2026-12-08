@@ -1,0 +1,61 @@
+{
+  "title": "Vocal Remover terms of service",
+  "description": "The terms for using Vocal Remover: use songs you have rights to, what a paid plan buys, and that the site is independent.",
+  "h1": "Vocal Remover terms of service",
+  "heroText": "By using Vocal Remover you agree to these terms. They are short and written to be read. [Back to the tool](/).",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-tool",
+      "title": "Using the tool",
+      "body": "The tool is for practice and personal listening.",
+      "items": [
+        {
+          "title": "Your songs",
+          "body": "Only process recordings you own or have permission to use. You are responsible for how you use a result, including sharing it."
+        },
+        {
+          "title": "Results",
+          "body": "A reduced track can still contain part of the vocal and is provided as it comes out, without a promise of a perfect instrumental."
+        },
+        {
+          "title": "Availability",
+          "body": "The site may change or pause the tool. Nothing in it is a substitute for a licensed backing track for public performance."
+        }
+      ]
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "A plan is sold as described on the [pricing page](/pricing/) and charged by Stripe. A monthly or yearly plan renews until you cancel it from [your account](/account/); cancelling keeps the plan to the end of the period paid. The 7-Day Pass is a one-time purchase. Refunds follow the [refunds page](/refund/)."
+    },
+    {
+      "id": "who-we-are",
+      "title": "Who we are",
+      "body": "Vocal Remover is an independent site run by its owner. It is not affiliated with, sponsored by or endorsed by any record label, artist or the maker of any song you use with it, and song and artist names remain the property of their owners."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Vocal Remover terms of service",
+    "description": "The terms for using Vocal Remover.",
+    "author": {
+      "@type": "Organization",
+      "name": "Vocal Remover",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Remover",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/terms/"
+  }
+}

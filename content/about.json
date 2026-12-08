@@ -1,0 +1,79 @@
+{
+  "title": "About Vocal Remover",
+  "description": "Who runs Vocal Remover, how it reduces the lead vocal in a stereo song in your browser, and what it does not do.",
+  "h1": "About Vocal Remover",
+  "heroText": "Vocal Remover is an independent site run by its owner. It is built for singers rehearsing a song: you pick a track, the lead vocal drops, and you practise over the result. [Use the tool](/).",
+  "ctas": [
+    {
+      "label": "Reduce a song's vocal now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How a result is made",
+      "body": "The tool reads the two channels of a stereo song and computes the reduction in your browser; the file is not uploaded.",
+      "steps": [
+        {
+          "title": "Pick a song",
+          "body": "Supported formats and size limits are listed beside the tool on the home page. Nothing is installed and there is no first model download to wait for, so the first song is treated like the tenth."
+        },
+        {
+          "title": "The voice drops",
+          "body": "Where the lead vocal sits on one side and the instruments are spread across both, the channels are compared and the voice drops while the music stays."
+        },
+        {
+          "title": "Listen or save",
+          "body": "Little or no change where the vocal sits equally on both sides, because the two channels do not differ there. A playable result is shown in the page, with a WAV download of the reduced track."
+        },
+        {
+          "title": "Where it runs",
+          "body": "In a recent desktop browser such as Chrome or Edge. An old browser may not play or save the result."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "This is a practice tool, not a studio splitter.",
+      "items": [
+        {
+          "title": "No isolated vocals",
+          "body": "It does not hand you an acapella, nor separate drums, bass and other instruments into their own tracks."
+        },
+        {
+          "title": "No rebuilt instrumental",
+          "body": "It does not recreate the instruments hidden behind the vocal, so a quiet trace of the voice can remain."
+        },
+        {
+          "title": "No library of songs",
+          "body": "Bring a song you own or have permission to use."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it and how to reach them",
+      "body": "Vocal Remover is run by one independent owner, with no company, team or sponsor behind it, and it is not affiliated with any record label or the makers of any song used with it. Questions, a result that looks wrong or a request about your data go through the form on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Vocal Remover",
+    "description": "Who runs Vocal Remover, how it reduces the lead vocal in a stereo song in your browser, and what it does not do.",
+    "author": {
+      "@type": "Organization",
+      "name": "Vocal Remover",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Remover",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/about/"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "title": "Vocal Remover: contact and support",
+  "description": "Write to the person who runs Vocal Remover through the form on this page: a result that looks wrong, a billing question, a refund or a privacy request.",
+  "h1": "Contact Vocal Remover",
+  "heroText": "Use the form on this page and your message reaches the person who runs this independent site. Say what you did and what you expected instead, and you will get a reply at the address you give.",
+  "ctas": [
+    {
+      "label": "Write your message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One message per subject lets each one go straight to the right answer. Include the details named beside your kind of message.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Name the file format, whether it was stereo or mono, your browser and device, and what you heard against what you expected. Describe the audio in words; please do not attach the song."
+        },
+        {
+          "title": "A paid plan or a charge",
+          "body": "Name the plan and the date of the charge, plus the email you checked out with. Never include card numbers."
+        },
+        {
+          "title": "A refund or a cancellation",
+          "body": "Subscriptions can be [cancelled from your account](/account/) without a message. For a refund, read the [refund terms](/refund/) first and include the plan and the charge date."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted or exported and the email it concerns. What this site keeps is listed in the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you wanted done, such as a way to practise a passage. Do not attach audio files; a description is enough."
+        }
+      ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens after you send",
+      "body": "Each message is stored in the site's own inbox until it has been answered and closed. Nothing you write is used to train a model."
+    },
+    {
+      "id": "not-covered",
+      "title": "What cannot be helped with here",
+      "body": "Some requests need something other than a message to this site.",
+      "items": [
+        {
+          "title": "A clean vocal or instrumental",
+          "body": "The tool reduces centered vocals only and cannot split a song into stems. The [home page](/) explains what it can do."
+        },
+        {
+          "title": "Permission to use a song",
+          "body": "Rights belong to the song's owners. This site cannot license a track or clear a sample for you."
+        },
+        {
+          "title": "A file deleted from your device",
+          "body": "Downloads are yours alone; this site holds no copy and cannot restore one."
+        },
+        {
+          "title": "Processing a song for you",
+          "body": "Songs are never sent to this site, so there is nothing for support to run. Ask your question with a description instead."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://site.example/contact/",
+    "headline": "Contact Vocal Remover",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://site.example/#organization",
+      "name": "Vocal Remover",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://site.example/#organization",
+      "name": "Vocal Remover"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://site.example/contact/"
+    }
+  }
+}

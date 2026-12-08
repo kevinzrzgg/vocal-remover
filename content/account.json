@@ -1,0 +1,72 @@
+{
+  "title": "Vocal Remover: your account, plan and billing",
+  "description": "Sign in to Vocal Remover to see the plan you are on, change it or cancel it. The tool itself works without an account.",
+  "h1": "Your account",
+  "heroText": "Once you are signed in, this page shows the paid plan you are on and lets you change or cancel it. Prices for every plan stay on the pricing page.",
+  "ctas": [
+    {
+      "label": "Open the vocal remover",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "manage-your-plan",
+      "title": "Manage your plan",
+      "body": "Everything about a paid plan happens here. If a charge looks wrong, write to us from the [contact page](/contact/) with the date and amount.",
+      "items": [
+        {
+          "title": "Current plan",
+          "body": "The plan you are on and what it includes, so you know what you are paying for."
+        },
+        {
+          "title": "Change plan",
+          "body": "Move to a different plan; each one's price and limits are on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Cancel",
+          "body": "End your plan here; what happens to the time you already paid for is on the [refunds page](/refund/)."
+        },
+        {
+          "title": "Sign out",
+          "body": "Leave the account on a shared computer without ending your plan."
+        }
+      ]
+    },
+    {
+      "id": "before-you-sign-in",
+      "title": "Why an account exists",
+      "body": "An account is only for a paid plan. The [vocal remover](/) itself works without signing up: you load a full song and listen to the result straight away.",
+      "steps": [
+        {
+          "title": "Load a song",
+          "body": "Hearing the vocal reduced needs no account at all."
+        },
+        {
+          "title": "Need more",
+          "body": "A paid plan raises how many enhanced files you can handle each month, and the account holds that plan."
+        },
+        {
+          "title": "Hear what remains",
+          "body": "This audio separation cancels what is identical in the two channels, so background vocals panned to the sides are left in the track."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your account",
+    "url": "https://site.example/account/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Vocal Remover",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Remover"
+    }
+  }
+}

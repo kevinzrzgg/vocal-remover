@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T08:11:59.783Z",
+  "assets": {
+    "/images/karaoke-microphone.png": {
+      "path": "/images/karaoke-microphone.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#030504",
+        "#1a1913",
+        "#251c16",
+        "#6b4736",
+        "#071114"
+      ],
+      "contentDescription": "A microphone with pop filter and headphones on a stand in a dim studio with brick walls and a music stand lit by a warm bulb.",
+      "subjectTags": [
+        "microphone",
+        "studio",
+        "dim",
+        "brick wall",
+        "stand",
+        "headphones"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T08:11:59.783Z",
+      "sourceEtag": "2b23742c78e3db73d8493ff60f6fb373"
+    },
+    "/images/phone-headphones-song.png": {
+      "path": "/images/phone-headphones-song.png",
+      "width": 1880,
+      "height": 1256,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#030304",
+        "#37383a",
+        "#464445",
+        "#272828",
+        "#050b17"
+      ],
+      "contentDescription": "A person in a dark hoodie and jeans sits outdoors holding a smartphone with white earphone cable attached over a cobblestone pavement.",
+      "subjectTags": [
+        "phone",
+        "earphones",
+        "hands",
+        "outdoor",
+        "cobblestone",
+        "person"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T08:11:59.783Z",
+      "sourceEtag": "df9c06a9dbbcc4375af9304d4ff492dc"
+    },
+    "/images/singer-rehearsal.png": {
+      "path": "/images/singer-rehearsal.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#f6eae9",
+        "#fcf4f3",
+        "#d9c9c8",
+        "#e7dada",
+        "#c2aca5"
+      ],
+      "contentDescription": "A woman in profile wearing large studio headphones sings into a condenser microphone with pop filter against a pale pink wall.",
+      "subjectTags": [
+        "singer",
+        "headphones",
+        "microphone",
+        "recording",
+        "studio"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T08:11:59.783Z",
+      "sourceEtag": "e31949b652581fe4206f6c2645bf1d5b"
+    },
+    "/images/studio-mixer-faders.png": {
+      "path": "/images/studio-mixer-faders.png",
+      "width": 1880,
+      "height": 1295,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#252829",
+        "#2c3438",
+        "#0a0b0c",
+        "#363b3c",
+        "#3d4649"
+      ],
+      "contentDescription": "Close-up of audio mixer channel controls with green-topped pan knobs, red knobs, and blurred faders and MUTE buttons below.",
+      "subjectTags": [
+        "mixer",
+        "knobs",
+        "faders",
+        "audio",
+        "studio",
+        "close-up"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T08:11:59.783Z",
+      "sourceEtag": "9cd94e39789a07f2cc00bae8eb86b90a"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-06T08:11:59.783Z"
+  }
+}
