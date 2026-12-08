@@ -176,6 +176,11 @@ export type SiteConfig = {
   toolSpecs?: ToolSpec[];
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
+  /** Owner's analytics tags, kept current from the owner's settings. Loaded
+   *  on the production build only, by components/site/AnalyticsTags.tsx. */
+  analyticsTags?: Partial<Record<"ga4" | "clarity" | "gtm" | "cloudflare", string>> & {
+    plausible?: { src?: string; domain?: string };
+  };
   runtimeRequirements?: {
     requiresCapability: boolean;
     requiredCapabilityOperations: string[];
