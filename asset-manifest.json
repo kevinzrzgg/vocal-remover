@@ -1,0 +1,23 @@
+{
+  "available": [
+    "/images/karaoke-microphone.png",
+    "/images/phone-headphones-song.png",
+    "/images/singer-rehearsal.png",
+    "/images/studio-mixer-faders.png",
+    "/images/vision-manifest.json",
+    "/images/entities/demo-goodbye-to-spring-original.svg",
+    "/images/entities/demo-goodbye-to-spring-reduced.svg",
+    "/images/entities/demo-goodbye-to-spring-center.svg",
+    "/images/entities/mix-centered-lead.svg",
+    "/images/entities/mix-panned-lead.svg",
+    "/images/entities/mix-backing-vocals.svg",
+    "/images/entities/mix-mono.svg",
+    "/images/entities/enhanced-files.svg",
+    "/images/entities/files-per-batch.svg",
+    "/images/entities/loop-regions-per-file.svg",
+    "/images/entities/playback-speed-min.svg",
+    "/images/entities/billing.svg",
+    "/images/entities/yearly-price.svg"
+  ],
+  "missing": []
+}

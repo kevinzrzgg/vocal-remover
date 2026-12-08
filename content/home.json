@@ -1,0 +1,328 @@
+{
+  "title": "Vocal Remover: reduce the vocals in a song, free, in your browser",
+  "description": "Free vocal remover that turns down the centered lead vocal of a stereo song. Preview the result and download two WAV files on your device, with no sign-up.",
+  "h1": "Vocal remover for karaoke practice",
+  "heroText": "Choose a stereo song and this free vocal remover turns down the centered lead vocal right on your device, in your browser. Listen to the result, then download it without signing up. Your file is never uploaded and is never used to train models.",
+  "ctas": [
+    {
+      "label": "Reduce the vocals in my song",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the practice plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What you get",
+      "body": "You get two versions of the song: one with the centered vocal turned down, and a center mix that lets you hear what was taken out. Each comes with its own audio preview and its own download.",
+      "items": [
+        {
+          "title": "Before you choose a song",
+          "body": "Nothing leaves your device while you browse your own files."
+        },
+        {
+          "title": "While it works",
+          "body": "Your browser reads the file and runs the channel sums. You are told when both versions are ready to play."
+        },
+        {
+          "title": "If a file cannot be read",
+          "body": "A damaged or unsupported file is reported. Nothing is processed and no partial result is saved."
+        },
+        {
+          "title": "When it is done",
+          "body": "Switch between the original, the reduced version and the center mix, then download the ones you want. Free processing is not counted against a monthly allowance."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "The method is the channel trick the [Audacity support guide](https://support.audacityteam.org/music/isolating-or-removing-vocals-from-a-song) describes for stereo tracks: arithmetic on the left and right channels, not a trained model. The full method is explained on the [About page](/about/).",
+      "steps": [
+        {
+          "title": "The channels are subtracted",
+          "body": "Subtracting the right channel from the left cancels everything that sits equally in both, which is where most lead vocals are mixed. The output is dual mono: the same audio on both sides."
+        },
+        {
+          "title": "The channels are also added",
+          "body": "Adding them gives the center mix. It holds the centered vocal together with centered instruments and some of the rest of the song, so it is a reference, not a clean vocal or instrumental track."
+        },
+        {
+          "title": "Some of the singer stays",
+          "body": "Removal is often incomplete. Where reverb was applied to the voice, its echo spreads toward the sides and a trace of the singer stays in the result."
+        },
+        {
+          "title": "Practice tools sit on top",
+          "body": "The [paid plans](/pricing/) add a loop for the passage you are drilling and slower playback that keeps the pitch. They run on your device too and never lock the two free files."
+        }
+      ]
+    },
+    {
+      "id": "audio-example",
+      "title": "Hear it on a real song",
+      "body": "The demo is \"Goodbye To Spring\" by Josh Woodward, from his 2006 album Only Whispering, used under a [Creative Commons Attribution 4.0 license](https://www.joshwoodward.com/faq). The two processed versions were made with this tool; the original is [unchanged from his site](https://www.joshwoodward.com/song/GoodbyeToSpring).",
+      "table": {
+        "caption": "The three versions of the demo, and what each one is for",
+        "columns": [
+          "Version",
+          "What you hear",
+          "What it is for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Original",
+              "The song exactly as Josh Woodward released it",
+              "Your baseline for comparing the other two"
+            ],
+            "status": "working",
+            "recordKey": "demo-goodbye-to-spring-original",
+            "evidenceRefs": [
+              "ev_262",
+              "ev_270"
+            ],
+            "observedAt": "2026-11-29",
+            "sourceUrl": "https://www.joshwoodward.com/song/GoodbyeToSpring"
+          },
+          {
+            "cells": [
+              "Reduced vocal",
+              "The centered part of the mix turned down; side-panned parts untouched",
+              "The file you sing along with"
+            ],
+            "status": "working",
+            "recordKey": "demo-goodbye-to-spring-reduced",
+            "evidenceRefs": [
+              "ev_320"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://support.audacityteam.org/music/isolating-or-removing-vocals-from-a-song"
+          },
+          {
+            "cells": [
+              "Center mix",
+              "The centered vocal along with the centered instruments",
+              "A check on what the other file removed"
+            ],
+            "status": "working",
+            "recordKey": "demo-goodbye-to-spring-center",
+            "evidenceRefs": [
+              "ev_320"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://support.audacityteam.org/music/isolating-or-removing-vocals-from-a-song"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "choosing-a-song",
+      "title": "Which songs respond best",
+      "body": "How much of the vocal drops depends on how the track was mixed, not on the genre or the singer. These are the four cases you will meet.",
+      "table": {
+        "caption": "What to expect from four kinds of stereo recording",
+        "columns": [
+          "Recording",
+          "Effect on the lead vocal"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Lead vocal mixed in the center, instruments spread to the sides",
+              "Most of it is removed. The clearest result."
+            ],
+            "status": "working",
+            "recordKey": "mix-centered-lead",
+            "evidenceRefs": [
+              "ev_320"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://support.audacityteam.org/music/isolating-or-removing-vocals-from-a-song"
+          },
+          {
+            "cells": [
+              "Lead vocal panned to one side",
+              "Little or no change: the two channels differ there, so nothing cancels."
+            ],
+            "status": "working",
+            "recordKey": "mix-panned-lead",
+            "evidenceRefs": [
+              "ev_320"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://support.audacityteam.org/music/isolating-or-removing-vocals-from-a-song"
+          },
+          {
+            "cells": [
+              "Backing vocals or a doubled lead beside the main vocal",
+              "They stay. They rarely sit exactly like the lead, so they leave audible traces."
+            ],
+            "status": "working",
+            "recordKey": "mix-backing-vocals",
+            "evidenceRefs": [
+              "ev_320"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://support.audacityteam.org/music/isolating-or-removing-vocals-from-a-song"
+          },
+          {
+            "cells": [
+              "Mono recording, or stereo with identical channels",
+              "No change is possible. There is no difference between the channels to use."
+            ],
+            "status": "working",
+            "recordKey": "mix-mono",
+            "evidenceRefs": [
+              "ev_320"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://support.audacityteam.org/music/isolating-or-removing-vocals-from-a-song"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Formats and limits",
+      "body": "The tool opens audio files only: MP3, WAV, M4A and Ogg. Video files, and anything your browser cannot decode, are refused before processing starts.",
+      "items": [
+        {
+          "title": "Full song, full length",
+          "body": "The whole file is processed from the first bar to the last. Nothing is cut to a preview length."
+        },
+        {
+          "title": "WAV downloads",
+          "body": "Each download is a WAV file as long as the original, playing in any music player or editor."
+        },
+        {
+          "title": "Mono is read but not changed",
+          "body": "A mono file, or a stereo file whose two channels are identical, loads and plays but cannot be reduced. The tool says so instead of handing back an unchanged copy."
+        },
+        {
+          "title": "A recent browser",
+          "body": "It runs in current Chrome, Edge, Firefox and Safari. Nothing to install, no plug-in."
+        },
+        {
+          "title": "Files stay with you",
+          "body": "This site stores none of your songs. Downloads sit wherever your browser saves them, until you delete them. Details are in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "start-now",
+      "title": "Try it on your own song",
+      "body": "Pick a stereo track and hear how much of its vocal drops."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes, in the phone's browser, with no app to install. Choose a song from your files, wait for both versions, then download. A very long file can be too much for an older phone's memory; the tool then stops and says so. If a normal-length song fails on yours, [tell us the phone and browser](/contact/)."
+    },
+    {
+      "question": "Will it change the speed, key or length of my song?",
+      "answer": "No. The result is exactly as long as the original, at the same tempo and in the same key. Only the balance between centered and off-center sound changes, so you can sing along without adjusting anything."
+    },
+    {
+      "question": "Is this AI separation?",
+      "answer": "No. It subtracts and adds the two stereo channels, so there is no model to download and no server involved. A trained model can tell a voice from a guitar; this method can only tell center from sides."
+    },
+    {
+      "question": "Can I get just the vocal, with no music?",
+      "answer": "Not from this tool. The center mix is the closest it offers, and it still contains every instrument that shares the center. A clean vocal take would need source separation, which this site does not offer."
+    },
+    {
+      "question": "Can I process several songs at once?",
+      "answer": "The free tool takes one song at a time. The Batch plan runs up to ten files one after another, and is described on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Can I use the result in my own video or recording?",
+      "answer": "Only if you hold the rights to the original song. Lowering a vocal does not create a work you are free to publish, and the license of the source still applies. Read the [terms](/terms/) before you share or sell anything made here."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#tool",
+        "name": "Vocal Remover",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Reduces the centered lead vocal of a stereo song in the browser and returns two WAV files.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in the phone's browser, with no app to install."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will it change the speed, key or length of my song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The result is exactly as long as the original, at the same tempo and in the same key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this AI separation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It subtracts and adds the two stereo channels, with no model to download and no server involved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get just the vocal, with no music?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not from this tool. The center mix still contains every instrument that shares the center."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I process several songs at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free tool takes one song at a time. The Batch plan runs up to ten files one after another."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the result in my own video or recording?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if you hold the rights to the original song."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Vocal Remover",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

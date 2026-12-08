@@ -1,0 +1,199 @@
+{
+  "title": "Vocal Remover pricing: Practice, Batch and the 7-Day Pass",
+  "description": "Compare Vocal Remover plans: Practice and Batch by month or year, or a 7-Day Pass for one song. Secure checkout, cancel anytime.",
+  "h1": "Vocal Remover pricing",
+  "heroText": "These plans are for singers who want a stronger vocal reduction for karaoke practice than the free tool gives: one song at a time on Practice, a whole set list on Batch, or one short pass for a song that must be ready soon. Secure checkout. Cancel anytime. [Try the free tool first](/).",
+  "ctas": [
+    {
+      "label": "Try the free tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "Monthly and yearly show the same two plans at two billing periods. The pass is sold once and does not renew.",
+      "items": [
+        {
+          "title": "Practice",
+          "body": "$3.99 a month. For one singer working through one song at a time."
+        },
+        {
+          "title": "Practice (yearly)",
+          "body": "$3.33 a month, save 17%, billed $39.99 yearly. For a singer who practises all year round."
+        },
+        {
+          "title": "Batch",
+          "body": "Recommended. $5.99 a month. For a teacher or a band preparing many songs at once."
+        },
+        {
+          "title": "Batch (yearly)",
+          "body": "$5.00 a month, save 17%, billed $59.99 yearly. For a teacher or a band that works all year round."
+        },
+        {
+          "title": "7-Day Pass",
+          "body": "$2.99 once, for 7 days. For one song that has to be ready this week."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The rows below are the whole difference between the plans; every plan includes the enhanced reduction, in-page playback and a WAV download.",
+      "table": {
+        "caption": "Plan limits",
+        "columns": [
+          "Limit",
+          "Practice",
+          "Batch",
+          "7-Day Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Enhanced files",
+              "60 a month",
+              "240 a month",
+              "20 per pass"
+            ],
+            "recordKey": "enhanced-files",
+            "observedAt": "2026-11-29T15:08:34.564Z"
+          },
+          {
+            "cells": [
+              "Songs per batch",
+              "1",
+              "10",
+              "1"
+            ],
+            "recordKey": "files-per-batch",
+            "observedAt": "2026-11-29T15:08:34.564Z"
+          },
+          {
+            "cells": [
+              "Loop regions per file",
+              "1",
+              "1",
+              "1"
+            ],
+            "recordKey": "loop-regions-per-file",
+            "observedAt": "2026-11-29T15:08:34.564Z"
+          },
+          {
+            "cells": [
+              "Slowest playback speed",
+              "0.5\u00d7 (half speed)",
+              "0.5\u00d7 (half speed)",
+              "0.5\u00d7 (half speed)"
+            ],
+            "recordKey": "playback-speed-min",
+            "observedAt": "2026-11-29T15:08:34.564Z"
+          },
+          {
+            "cells": [
+              "Billing",
+              "Monthly or yearly",
+              "Monthly or yearly",
+              "Once, 7 days"
+            ],
+            "recordKey": "billing",
+            "observedAt": "2026-11-29T15:08:34.564Z"
+          },
+          {
+            "cells": [
+              "Yearly price",
+              "$39.99 a year",
+              "$59.99 a year",
+              "Not sold yearly"
+            ],
+            "recordKey": "yearly-price",
+            "observedAt": "2026-11-29T15:08:34.564Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "after-checkout",
+      "title": "After checkout",
+      "body": "Pay and the plan is active at once; write to us to check what is left.",
+      "items": [
+        {
+          "title": "Use your files",
+          "body": "Open [the tool](/) and process your songs; each enhanced file is counted against the plan."
+        },
+        {
+          "title": "Manage the plan",
+          "body": "[Contact us](/contact/) to see what is left, when a plan renews, or to cancel."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel a plan?",
+      "answer": "Cancel by [writing to us](/contact/). Cancelling stops the next charge; the plan keeps working until the period you paid for ends. The steps are on the [refunds page](/refund/)."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "A charge that was made in error, or a paid feature that never worked for you, is refunded on request. Write through the [contact page](/contact/) with the date of the charge."
+    },
+    {
+      "question": "What happens when the 7-Day Pass ends?",
+      "answer": "It stops on its own and nothing is charged again. If you want to keep going, choose Practice or Batch from the plans above."
+    },
+    {
+      "question": "Is checkout secure?",
+      "answer": "Payment is handled by Stripe, a payment processor shops and banks use. Card details go to Stripe, not to this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Vocal Remover plans",
+    "description": "Paid plans for the Vocal Remover browser tool: Practice, Batch and the 7-Day Pass.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Vocal Remover"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Practice",
+        "price": "3.99",
+        "priceCurrency": "USD",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "Offer",
+        "name": "Practice (yearly)",
+        "price": "39.99",
+        "priceCurrency": "USD",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "Offer",
+        "name": "Batch",
+        "price": "5.99",
+        "priceCurrency": "USD",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "Offer",
+        "name": "Batch (yearly)",
+        "price": "59.99",
+        "priceCurrency": "USD",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "Offer",
+        "name": "7-Day Pass",
+        "price": "2.99",
+        "priceCurrency": "USD",
+        "url": "https://site.example/pricing/"
+      }
+    ]
+  }
+}

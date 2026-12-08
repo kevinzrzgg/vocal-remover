@@ -1,0 +1,50 @@
+{
+  "title": "Vocal Remover refunds and cancellations",
+  "description": "How to cancel a Vocal Remover plan, what happens to the time you paid for, and when a payment is refunded.",
+  "h1": "Vocal Remover refunds and cancellations",
+  "heroText": "You can cancel a plan at any time and ask for a refund when a charge went wrong. Both start from one place. [Back to the tool](/).",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel at any time by [writing to us](/contact/).",
+      "steps": [
+        {
+          "title": "Sign in",
+          "body": "[Write to us](/contact/) from the address you paid with."
+        },
+        {
+          "title": "Press cancel",
+          "body": "The next charge is stopped. No confirmation call or email is needed."
+        },
+        {
+          "title": "Use it to the end",
+          "body": "The plan keeps working until the period you already paid for ends. The 7-Day Pass cannot be cancelled early: it ends by itself."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "A payment is refunded when it was made in error, duplicated, or the paid feature never worked on your file. A plan you simply stopped using is not refunded. To ask, write through the [contact page](/contact/) with the date of the charge; refunds go back to the same card within a few business days. Plan prices are on the [pricing page](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Vocal Remover refunds and cancellations",
+    "description": "How to cancel a plan and when a payment is refunded.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Remover",
+      "url": "https://site.example/"
+    }
+  }
+}

@@ -1,0 +1,1286 @@
+{
+  "title": "Vocal Remover",
+  "description": "Reduce the center-panned lead vocal of any stereo song in your browser. Nothing is uploaded and both full files are free to download.",
+  "brandName": "Vocal Remover",
+  "domain": "vocal-remover.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Vocal Remover: reduce the vocals in a song, free, in your browser",
+      "description": "Free vocal remover that turns down the centered lead vocal of a stereo song. Preview the result and download two WAV files on your device, with no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Vocal Remover",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b885576bc9ab7cafd0e04dd44345268711244951a3f71aa45ad9c46b2f77ef38",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:ce2f422b34f3703ceee0f7e9bfc5215e45664be1b53551e5e30f76aade2478ed",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Vocal Remover pricing: Practice, Batch and the 7-Day Pass",
+      "description": "Compare Vocal Remover plans: Practice and Batch by month or year, or a 7-Day Pass for one song. Secure checkout, cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b47cb2fa162de7ae988f1ac06417318911eb2baa848ea0750723186dcafe2136",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:c106a366f881e7894dfa41606059f8e4c4190cf6dc258bc489f455d3d8022ed1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Vocal Remover",
+      "description": "Who runs Vocal Remover, how it reduces the lead vocal in a stereo song in your browser, and what it does not do.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "996db65290a5c0132b03d9d37ab7bd331ed744eefdf3a0b7b35761bb16c1c003",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:75c008839b60b51738b058bcc69c35b55ddbdb732faeab3694fc8e14667c5e41",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Vocal Remover: contact and support",
+      "description": "Write to the person who runs Vocal Remover through the form on this page: a result that looks wrong, a billing question, a refund or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "65cf2d3ab42922f5238b91d54fc3fd5eed41e7dcb21cf213cf38d5747a5e2de5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:567d484a328abe418c08b617a9441a98b8f92db6519624387e57d596782cdaf1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Vocal Remover privacy policy",
+      "description": "What Vocal Remover keeps (account and payment records) and what it never receives (your songs, which stay in your browser).",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2fcb68783d769b42e0970b2cee9dbceba930d05d4e34749fd115d67abc514819",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4addabe41ea2e487873490806f87ca15d95dffdf438ee307c17e4480800827bb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Vocal Remover terms of service",
+      "description": "The terms for using Vocal Remover: use songs you have rights to, what a paid plan buys, and that the site is independent.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1697cbffd7492c6dfb609e39afa397ec730acf80e05488e3c0869b14e8485a95",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5900e4b60d62da1a5079fc06c17efdc7d0e72f8186fd2a0df2bea3e04b391398",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Vocal Remover cookies",
+      "description": "Which cookies Vocal Remover sets (sign-in and checkout only), what each does, and how to block them.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d20d7905428a7f1274fd3356bfa0288d7147510e80075ceffd56823e58545ef0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:81bd4bd185da7ad4d2e810eaa50a59c12b6981006a67e54e97531e497c99c26f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Vocal Remover refunds and cancellations",
+      "description": "How to cancel a Vocal Remover plan, what happens to the time you paid for, and when a payment is refunded.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8efd95245bf027ec183eff58a641b1f7baf0676d0f64039f9343455c059fad44",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:409672c7a5686375de2cdceae599abd571d2eb2ce9592dbb04425a86d82833c8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Vocal Remover",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#fbf3f0",
+    "surface": "#ffffff",
+    "text": "#241318",
+    "accent": "#7a1f3d",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "a burgundy wall band holding the first screen, then blush se",
+    "navigationModel": "logo left, links grouped after it, Sign in far right",
+    "heroComposition": "two-line white headline and one sentence on the burgundy fie",
+    "radiusFamily": "18px cards and photos, 10px buttons and fields",
+    "buttonGeometry": "48px tall, 10px radius, flat fill",
+    "surfaceTreatment": "flat burgundy field with one white card; blush sections with",
+    "backgroundTexture": "none",
+    "dataDisplay": "three result cards on one timeline; mirrored amber waves wit",
+    "iconLanguage": "single-weight line icons in text colour",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#fbf3f0",
+      "surface": "#ffffff",
+      "text": "#241318",
+      "accent": "#7a1f3d",
+      "secondary": "#b45f14",
+      "gradient": {
+        "angle": 195,
+        "from": "#ecdadb",
+        "to": "#d4b3ba"
+      },
+      "font": "'Hanken Grotesk',system-ui,sans-serif",
+      "headingFont": "'Outfit','Hanken Grotesk',sans-serif"
+    },
+    "variantDefaults": {
+      "tool": "",
+      "hero": ""
+    },
+    "aestheticDirection": "burgundy rehearsal room",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Whatever sits in the middle goes quiet.",
+      "lede": "Pick a stereo song, hear the lead vocal drop on your own device, and take both files free."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "variant": "burgundy wall band",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "collapse": "hide",
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "small framed singer portrait"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "source": "tool",
+          "capability": "center-reduction",
+          "motion": "bar fills monotonically; cards fade and rise when done"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "source": "audio-example",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "choosing-a-song"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "choosing-a-song",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "source": "formats-and-limits"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "start-now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "after-checkout"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "source": "what-it-does-not-do"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "what-happens-next"
+          },
+          {
+            "type": "cards",
+            "source": "not-covered"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "what-is-kept"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-not-kept"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "using-the-tool"
+          },
+          {
+            "type": "prose",
+            "source": "paid-plans"
+          },
+          {
+            "type": "prose",
+            "source": "who-we-are"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "cookies-set"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-not-set"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "burgundy wall band",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "collapse": "hide",
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "small framed singer portrait"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tool",
+            "source": "tool",
+            "capability": "center-reduction",
+            "motion": "bar fills monotonically; cards fade and rise when done"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "source": "audio-example",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "choosing-a-song"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "table",
+                    "source": "choosing-a-song",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "source": "formats-and-limits"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "start-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "center-reduction",
+      "title": "Vocal Remover",
+      "jtbd": "Decode the visitor's stereo audio in the browser and write two full-length versions: the reduced track (right channel subtracted from left per sample, on both sides) and the center mix (left plus right, halved, on both sides). Show file nam",
+      "inputs": [
+        {
+          "id": "song",
+          "kind": "file",
+          "label": "Choose a stereo song or drop it here",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a complete 3-5 min stereo MP3 or M4A with a centered lead vocal, 4-10 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Reduced vocal and Center mix",
+        "description": "File summary, a progress bar with stage and elapsed seconds, then three cards on one timeline with a tappable waveform and two WAV downloads the length of the input"
+      },
+      "acceptance": [
+        {
+          "id": "own-song",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Center mix"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Reduced vocal"
+            },
+            {
+              "do": "click",
+              "target": "[data-stem=reduced] [data-play]"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "wait",
+              "ms": 300
+            },
+            {
+              "do": "click",
+              "target": "[data-stem=reduced] [data-play]"
+            },
+            {
+              "do": "download",
+              "target": "[data-stem=reduced] [data-download]",
+              "minBytes": 10000,
+              "type": "wav",
+              "minSeconds": 1
+            }
+          ],
+          "files": {
+            "song": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "demo",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Center mix"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Hear the example"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Goodbye To Spring"
+            }
+          ]
+        },
+        {
+          "id": "not-audio",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not audio"
+            },
+            {
+              "kind": "contains",
+              "value": "Choose another file"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "error",
+              "timeoutMs": 8000
+            }
+          ],
+          "files": {
+            "song": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "aGVsbG8="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Decoded and processed by the visitor's browser only; no audio byte leaves the device."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "bffc8a103dced4812645aaa2b5b1dd4736f8e749cabcacec91dd2cf2ec885fa3",
+  "assetPlan": [
+    {
+      "path": "/images/singer-rehearsal.png",
+      "subject": "A singer rehearsing at home with headphones in front of a phone",
+      "purpose": "",
+      "alt": "A singer with headphones rehearsing in front of a phone",
+      "source": "https://images.pexels.com/photos/8412317/pexels-photo-8412317.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-standing-in-front-of-a-microphone-8412317/",
+      "license": "pexels-license",
+      "attribution": "ANTONI SHKRABA production via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small framed portrait with 18px corners, flush to the right of the headline, kept under a quarter of the first screen"
+    },
+    {
+      "path": "/images/studio-mixer-faders.png",
+      "subject": "Close-up of channel faders and pan knobs on a small audio mixer",
+      "purpose": "",
+      "alt": "Close-up of pan knobs and faders on an audio mixer",
+      "source": "https://images.pexels.com/photos/33203534/pexels-photo-33203534.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-audio-mixer-control-knobs-33203534/",
+      "license": "pexels-license",
+      "attribution": "Fortal Fototeca via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide photo in a white card beside the steps, 18px corners",
+      "caption": "Pan knobs are how a mix places a voice in the centre or to one side."
+    },
+    {
+      "path": "/images/karaoke-microphone.png",
+      "subject": "A microphone on a stand in a dim room",
+      "purpose": "",
+      "alt": "A microphone on a stand in a dim room",
+      "source": "https://images.pexels.com/photos/20456604/pexels-photo-20456604.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/microhpone-and-headphones-in-room-20456604/",
+      "license": "pexels-license",
+      "attribution": "Brendon Costa via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "audio-example",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Narrow photo above the demo table, 18px corners"
+    },
+    {
+      "path": "/images/phone-headphones-song.png",
+      "subject": "A hand holding a phone with headphones, choosing a track",
+      "purpose": "",
+      "alt": "A hand holding a phone with headphones attached",
+      "source": "https://images.pexels.com/photos/13596628/pexels-photo-13596628.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-using-smartphone-13596628/",
+      "license": "pexels-license",
+      "attribution": "Julia Sakelli via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "start-now",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide photo at the right of the closing action, 18px corners"
+    },
+    {
+      "path": "/images/entities/demo-goodbye-to-spring-original.svg",
+      "subject": "Original",
+      "purpose": "",
+      "alt": "Original",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "demo-goodbye-to-spring-original",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/demo-goodbye-to-spring-reduced.svg",
+      "subject": "Reduced vocal",
+      "purpose": "",
+      "alt": "Reduced vocal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "demo-goodbye-to-spring-reduced",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/demo-goodbye-to-spring-center.svg",
+      "subject": "Center mix",
+      "purpose": "",
+      "alt": "Center mix",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "demo-goodbye-to-spring-center",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mix-centered-lead.svg",
+      "subject": "Lead vocal mixed in the center, instruments spread to the sides",
+      "purpose": "",
+      "alt": "Lead vocal mixed in the center, instruments spread to the sides",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mix-centered-lead",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mix-panned-lead.svg",
+      "subject": "Lead vocal panned to one side",
+      "purpose": "",
+      "alt": "Lead vocal panned to one side",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mix-panned-lead",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mix-backing-vocals.svg",
+      "subject": "Backing vocals or a doubled lead beside the main vocal",
+      "purpose": "",
+      "alt": "Backing vocals or a doubled lead beside the main vocal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mix-backing-vocals",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mix-mono.svg",
+      "subject": "Mono recording, or stereo with identical channels",
+      "purpose": "",
+      "alt": "Mono recording, or stereo with identical channels",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mix-mono",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/enhanced-files.svg",
+      "subject": "Enhanced files",
+      "purpose": "",
+      "alt": "Enhanced files",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "enhanced-files",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/files-per-batch.svg",
+      "subject": "Files per batch",
+      "purpose": "",
+      "alt": "Files per batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "files-per-batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/loop-regions-per-file.svg",
+      "subject": "Loop regions per file",
+      "purpose": "",
+      "alt": "Loop regions per file",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "loop-regions-per-file",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/playback-speed-min.svg",
+      "subject": "Slowest playback speed",
+      "purpose": "",
+      "alt": "Slowest playback speed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "playback-speed-min",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/billing.svg",
+      "subject": "Billing",
+      "purpose": "",
+      "alt": "Billing",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "billing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/yearly-price.svg",
+      "subject": "Yearly price",
+      "purpose": "",
+      "alt": "Yearly price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "yearly-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": "",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "center-reduction"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/singer-rehearsal.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Vocal Remover",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Vocal Remover is an independent site run by its owner and is not affiliated with VocalRemover.org, LALAL.AI or any other service, or with the makers of any song. Results depend on how each song was mixed and are for practice; only process songs you have the right to use."
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Vocal Remover",
+  "short_name": "Vocal Remover",
+  "description": "Reduce the center-panned lead vocal of any stereo song in your browser. Nothing is uploaded and both full files are free to download.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbf3f0",
+  "theme_color": "#fbf3f0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

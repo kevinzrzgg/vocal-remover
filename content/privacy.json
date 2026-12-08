@@ -1,0 +1,61 @@
+{
+  "title": "Vocal Remover privacy policy",
+  "description": "What Vocal Remover keeps (messages and payment records) and what it never receives (your songs, which stay in your browser).",
+  "h1": "Vocal Remover privacy policy",
+  "heroText": "Your songs stay on your device: the reduction runs in your browser and the audio is not uploaded. This page lists the little the site does keep. [Back to the tool](/).",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-kept",
+      "title": "What is kept",
+      "body": "Only what a paid plan needs is stored on the site's side.",
+      "items": [
+        {
+          "title": "Account details",
+          "body": "When you buy a plan, your email address and the plan you hold are kept so your allowance can be counted."
+        },
+        {
+          "title": "Payment records",
+          "body": "Checkout is run by Stripe, which stores your card details. This site keeps the receipt and plan status, never card numbers."
+        },
+        {
+          "title": "Messages",
+          "body": "What you write through the [contact page](/contact/) is kept so your question can be answered."
+        }
+      ]
+    },
+    {
+      "id": "what-is-not-kept",
+      "title": "What is not kept",
+      "body": "Audio never reaches the site's servers, so no song, result or copy of your file is held. No cookies are needed for the tool, and the few a checkout may set are described on the [cookies page](/cookies/). To have a message deleted, ask through the contact page."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Vocal Remover privacy policy",
+    "description": "What Vocal Remover keeps and what it never receives.",
+    "author": {
+      "@type": "Organization",
+      "name": "Vocal Remover",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Remover",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/privacy/"
+  }
+}
