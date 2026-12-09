@@ -1,8 +1,8 @@
 {
-  "title": "About Vocal Remover",
-  "description": "Who runs Vocal Remover, how it reduces the lead vocal in a stereo song in your browser, and what it does not do.",
+  "title": "About Vocal Remover – who runs it, how it works, what it does not do",
+  "description": "Vocal Remover is an independent site run by its owner. Learn who runs Vocal Remover, how the vocal remover reduces the lead vocal of a stereo song in your browser, and what it does not do.",
   "h1": "About Vocal Remover",
-  "heroText": "Vocal Remover is an independent site run by its owner. It is built for singers rehearsing a song: you pick a track, the lead vocal drops, and you practise over the result. [Use the tool](/).",
+  "heroText": "Vocal Remover is an independent site run by its owner. It is built for singers rehearsing a song: you pick a track, the lead vocal drops, and you practise over the result. [Use the tool](/), see the [plans and pricing](/pricing/) or [get in touch](/contact/).",
   "ctas": [
     {
       "label": "Reduce a song's vocal now",
@@ -63,7 +63,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "About Vocal Remover",
-    "description": "Who runs Vocal Remover, how it reduces the lead vocal in a stereo song in your browser, and what it does not do.",
+    "description": "Vocal Remover is an independent site run by its owner. Learn who runs Vocal Remover, how the vocal remover reduces the lead vocal of a stereo song in your browser, and what it does not do.",
     "author": {
       "@type": "Organization",
       "name": "Vocal Remover",
