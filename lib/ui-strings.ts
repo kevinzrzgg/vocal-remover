@@ -13,6 +13,8 @@ const primary = {
   openMenu: "Open menu",
   closeMenu: "Close menu",
   freePlanNote: "Free plan, hosted by ShipSite",
+  planRefundNote: "Cancel any time by writing to us. A charge made in error, duplicated, or for a paid feature that never worked is refunded. A plan you simply stopped using is not.",
+  planResultsWeek: "Real results in the last 7 days: {n}.",
 
   // Tool: choosing a song
   toolZoneTitle: "Choose a song or drop it here",

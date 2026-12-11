@@ -1,7 +1,7 @@
 import { authRoute } from "./auth.mjs";
 import { payRoute } from "./pay.mjs";
 import { contactRoute } from "./contact.mjs";
-import { eventsRoute } from "./events.mjs";
+import { eventsRoute, countResultsThisWeek } from "./events.mjs";
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
@@ -43,6 +43,10 @@ export async function handleApi(request, env) {
       return payRoute(request, env, url, p);
     }
     if (p === "/api/_site/events" && request.method === "POST") return eventsRoute(request, env);
+    if (p === "/api/_site/results-week" && request.method === "GET") {
+      const n = await countResultsThisWeek(env);
+      return json({ results: n });
+    }
     if (p === "/api/_site/contact") {
       const limited = await rl("contact", 5, 60);
       if (limited) return limited;

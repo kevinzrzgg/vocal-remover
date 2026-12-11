@@ -1,6 +1,7 @@
 import { BackToTool, Faq, Section, Shell, type PageProps } from "./PageBits";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { rich } from "@/lib/rich";
+import { ResultsThisWeek } from "./ResultsThisWeek";
 
 /** Pricing: the pass (the cheapest way in), Practice and Batch side by side, each with its own checkout, then the table and the questions. */
 const PLAN_PRICE: Record<string, { now: string; then: string; year: string }> = {
@@ -62,6 +63,8 @@ export function PricingPage(props: PageProps) {
                     ))}
                   </ul>
                   <span className="btn btn-secondary plan-soon" data-shipsite-soon={id}>{t.planComingSoon}</span>
+                  <p className="plan-refund">{t.planRefundNote}</p>
+                  <ResultsThisWeek label={t.planResultsWeek} />
                 </li>
               );
             })}

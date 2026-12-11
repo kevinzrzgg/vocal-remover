@@ -1,5 +1,6 @@
 // Stripe checkout, webhook and portal for the site's paid tiers.
 import { json, currentUser } from "./auth.mjs";
+import { recordEvent } from "./events.mjs";
 
 // The tiers the pricing page sells: id → { usd, period }. Sales run only
 // while public sales are allowed; a tier with no live price id answers
@@ -112,6 +113,13 @@ export async function payCheckout(request, env) {
   const body = await res.json();
   if (!body.url) return json({ error: "checkout_failed", detail: body.error?.message }, 502);
   await env.DB.prepare("INSERT INTO orders (id, customer_id, email, tier_id, period, amount_usd, status, provider_ref, created_at) VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, ?)").bind(`ord_${Date.now()}`, body.customer || user.customerId || "", user.email || "", tierId, tier.period, tier.usd, body.id, Math.floor(Date.now() / 1000)).run();
+  try {
+    await recordEvent(env, {
+      name: "checkout_started",
+      path: "/api/pay/checkout",
+      props: { plan_id: tierId, offer_id: priceId || null, session_id: body.id || null },
+    });
+  } catch { /* measurement never blocks checkout */ }
   const buyer = buyerId(request);
   return new Response(null, { status: 303, headers: { Location: body.url, "Cache-Control": "no-store", ...(buyer ? {} : { "Set-Cookie": `shipsite_buyer=${encodeURIComponent(body.customer || user.customerId || "")}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=34560000` }) } });
 }
@@ -159,6 +167,18 @@ export async function payWebhook(request, env) {
     await env.DB.prepare("UPDATE orders SET status = 'paid' WHERE provider_ref = ?").bind(d.id).run();
     await env.DB.prepare("INSERT INTO orders (id, customer_id, email, tier_id, period, amount_usd, status, provider_ref, created_at) VALUES (?, ?, ?, ?, ?, ?, 'paid', ?, ?)").bind(`evt_${event.id}`, d.customer || "", d.customer_details?.email || "", tierId || "unknown", d.mode === "subscription" ? "month" : "once", (d.amount_total || 0) / 100, d.id, Math.floor(Date.now() / 1000)).run();
     void tier;
+    try {
+      await recordEvent(env, {
+        name: "purchase",
+        path: "/pricing/",
+        props: {
+          plan_id: tierId || d.metadata?.shipsite_tier_id || null,
+          offer_id: d.metadata?.shipsite_offer_id || null,
+          amount_usd: (d.amount_total || 0) / 100,
+          session_id: d.id,
+        },
+      });
+    } catch { /* measurement never blocks the webhook */ }
   } else if (event.type === "customer.subscription.deleted" || event.type === "customer.subscription.updated") {
     const status = event.type.endsWith("deleted") || d.status !== "active" ? "canceled" : "active";
     await env.DB.prepare("UPDATE subscriptions SET status = ?, current_period_end = ?, updated_at = ? WHERE provider_ref = ?").bind(status, d.current_period_end || null, Math.floor(Date.now() / 1000), d.id).run();

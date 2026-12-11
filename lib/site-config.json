@@ -1276,6 +1276,7 @@
     }
   ],
   "footerNote": "Vocal Remover is an independent site run by its owner and is not affiliated with VocalRemover.org, LALAL.AI or any other service, or with the makers of any song. Results depend on how each song was mixed and are for practice; only process songs you have the right to use.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1283,7 +1284,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SND88BFWS0"
   }
