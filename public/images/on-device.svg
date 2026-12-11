@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="A song that stays inside the device">
+  <rect width="640" height="360" fill="#241810"/>
+  <rect x="230" y="50" width="180" height="240" rx="18" fill="none" stroke="#f4e6d4" stroke-width="6"/>
+  <circle cx="320" cy="250" r="8" fill="#f4e6d4"/>
+  <path d="M270 140 h20 v50 h-20z M310 120 h20 v70 h-20z M350 150 h20 v40 h-20z" fill="#e07a3d"/>
+  <text x="320" y="330" text-anchor="middle" fill="#f4e6d4" font-family="Georgia, serif" font-size="18">Stays on this device</text>
+</svg>

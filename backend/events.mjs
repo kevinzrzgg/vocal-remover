@@ -10,13 +10,21 @@ export async function ensureShipsiteEvents(env) {
       name TEXT NOT NULL,
       path TEXT,
       props TEXT,
-      occurred_at TEXT NOT NULL
+      occurred_at TEXT NOT NULL,
+      sid TEXT
     )`,
   ).run();
+  try {
+    await env.DB.prepare("ALTER TABLE shipsite_events ADD COLUMN sid TEXT").run();
+  } catch {
+    // The column is already there.
+  }
 }
 
 function eventId() {
-  return `evt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return `evt_${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
 }
 
 /** Insert one measurement row. Caller swallows errors. */
@@ -26,9 +34,9 @@ export async function recordEvent(env, { name, path, props, occurred_at, id }) {
   const when = occurred_at || new Date().toISOString();
   const propsText = props == null ? null : typeof props === "string" ? props : JSON.stringify(props);
   await env.DB.prepare(
-    "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)",
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
   )
-    .bind(id || eventId(), String(name), path || null, propsText, when)
+    .bind(id || eventId(), String(name), path || null, propsText, when, null)
     .run();
 }
 
@@ -64,16 +72,17 @@ export async function eventsRoute(request, env) {
     if (env.DB) {
       await ensureShipsiteEvents(env);
       const stmt = env.DB.prepare(
-        "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
       );
       await env.DB.batch(
         accepted.map((e) =>
           stmt.bind(
-            typeof e.id === "string" && e.id ? e.id.slice(0, 80) : eventId(),
+            typeof e.id === "string" && /^evt_[0-9a-f]{16}$/.test(e.id) ? e.id : eventId(),
             e.name,
             typeof e.path === "string" ? e.path.slice(0, 300) : null,
             e.props == null ? null : typeof e.props === "string" ? e.props.slice(0, 4000) : JSON.stringify(e.props).slice(0, 4000),
             typeof e.occurred_at === "string" ? e.occurred_at.slice(0, 40) : new Date().toISOString(),
+            typeof e.sid === "string" ? e.sid.slice(0, 80) : null,
           ),
         ),
       );

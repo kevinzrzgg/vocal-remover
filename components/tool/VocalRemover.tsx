@@ -258,6 +258,8 @@ export default function VocalRemover({ language = "en" }: Props) {
   const downloadName = (stem: StemName) => `${(title || "song").replace(/\.[^.]+$/, "")}-${stem}.wav`;
   const duration = result ? result.duration : 0;
   const ready = !!file && state !== "working";
+  // The one action that finishes the job. While a song is running it is disabled, so the
+  // measurement kit records task_start from the click, not from the later file dialog.
 
   const stems: { key: "original" | StemName; name: string; hint: string; url: string | undefined; peaks?: number[] }[] = result
     ? [
@@ -269,7 +271,7 @@ export default function VocalRemover({ language = "en" }: Props) {
     : [];
 
   return (
-    <div className="tool" id="tool" data-tool data-capability="center-reduction" data-state={state} data-operation="reduce-vocals">
+    <div className="tool ss-tool" id="tool" data-tool data-capability="center-reduction" data-state={state} data-operation="reduce-vocals">
       <div className="drop">
         <label
           ref={zoneRef}
@@ -296,7 +298,7 @@ export default function VocalRemover({ language = "en" }: Props) {
         <div className="side">
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-primary btn--solid"
             data-tool-primary
             aria-disabled={!ready}
             aria-busy={state === "working"}
@@ -380,7 +382,7 @@ export default function VocalRemover({ language = "en" }: Props) {
                     {s.key === "original" ? (
                       <span className="btn btn-secondary btn-dl btn-dl--off">{ui.toolNoDownload}</span>
                     ) : (
-                      <a className="btn btn-secondary btn-dl" data-download href={s.url} download={downloadName(s.key as StemName)}>
+                      <a className="btn btn-secondary btn-dl" data-download data-shipsite-export="wav" href={s.url} download={downloadName(s.key as StemName)}>
                         {ui.download}
                       </a>
                     )}

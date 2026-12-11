@@ -53,7 +53,8 @@ export function PricingPage(props: PageProps) {
                     <strong>{price.now}</strong>
                     <small>{price.then}</small>
                   </p>
-                  {price.year ? <p className="plan-yearly">{price.year} billed once a year for {name}.</p> : null}
+                  {id === "practice" ? <p className="plan-yearly">Practice keeps the plan for twelve months and covers files up to 20 minutes and 80 MB.</p> : null}
+                  {price.year && id === "batch" ? <p className="plan-yearly">{price.year} billed once a year for Batch.</p> : null}
                   <p className="plan-note">{PLAN_NOTE[id]}</p>
                   <ul className="plan-feats">
                     {CARD_ROWS.map((r, k) => (
@@ -63,12 +64,12 @@ export function PricingPage(props: PageProps) {
                     ))}
                   </ul>
                   <span className="btn btn-secondary plan-soon" data-shipsite-soon={id}>{t.planComingSoon}</span>
-                  <p className="plan-refund">{t.planRefundNote}</p>
                   <ResultsThisWeek label={t.planResultsWeek} />
                 </li>
               );
             })}
           </ul>
+          <p className="plan-refund">{t.planRefundNote}</p>
         </section>
       ) : null}
       {comparison ? <Section key={comparison.id} s={comparison} /> : null}

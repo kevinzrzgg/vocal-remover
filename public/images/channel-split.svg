@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Left and right channels meeting in a centered vocal">
+  <rect width="640" height="360" fill="#1c1410"/>
+  <text x="40" y="48" fill="#f4e6d4" font-family="Georgia, serif" font-size="22">Left</text>
+  <text x="520" y="48" fill="#f4e6d4" font-family="Georgia, serif" font-size="22">Right</text>
+  <path d="M40 180 C160 80 200 80 320 180" fill="none" stroke="#e07a3d" stroke-width="8"/>
+  <path d="M600 180 C480 280 440 280 320 180" fill="none" stroke="#c4a574" stroke-width="8"/>
+  <circle cx="320" cy="180" r="28" fill="#f4e6d4"/>
+  <text x="320" y="250" text-anchor="middle" fill="#f4e6d4" font-family="Georgia, serif" font-size="18">Centered vocal</text>
+</svg>
