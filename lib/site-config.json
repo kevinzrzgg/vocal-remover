@@ -99,7 +99,7 @@
       "copyContractRef": "copy:75c008839b60b51738b058bcc69c35b55ddbdb732faeab3694fc8e14667c5e41",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-06"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/contact/",
@@ -1283,6 +1283,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SND88BFWS0"
   }

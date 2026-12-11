@@ -13,20 +13,20 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How a result is made",
-      "body": "The tool reads the two channels of a stereo song and computes the reduction in your browser; the file is not uploaded.",
+      "title": "How the channels are subtracted",
+      "body": "The tool reads the two channels of a stereo song in your browser and subtracts them. The file is not uploaded.",
       "steps": [
         {
-          "title": "Pick a song",
-          "body": "Supported formats and size limits are listed beside the tool on the home page. Nothing is installed and there is no first model download to wait for, so the first song is treated like the tenth."
+          "title": "Centered vocals drop",
+          "body": "A lead vocal that sits equally on both sides is common to both channels, so subtracting them cancels it. Side vocals, panned away from the center, stay in the difference."
         },
         {
-          "title": "The voice drops",
-          "body": "Where the lead vocal sits on one side and the instruments are spread across both, the channels are compared and the voice drops while the music stays."
+          "title": "Reverb can leave a trace",
+          "body": "Room sound and other effects that are not centered do not cancel. A quiet trace of the voice can remain."
         },
         {
-          "title": "Listen or save",
-          "body": "Little or no change where the vocal sits equally on both sides, because the two channels do not differ there. A playable result is shown in the page, with a WAV download of the reduced track."
+          "title": "Two files",
+          "body": "You get two WAV files: a reduced mix, with the centered vocal turned down, and a center mix, which holds what was taken out. Each has its own preview and download."
         },
         {
           "title": "Where it runs",
