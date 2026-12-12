@@ -63,6 +63,21 @@
       ]
     },
     {
+      "id": "centered-instruments",
+      "title": "Centered bass and kick get quieter too",
+      "body": "The same subtraction that turns down a centered lead also turns down every other sound mixed to the center. A kick drum, a bass guitar, or a centered piano part gets quieter along with the singer. Side-panned guitars, cymbals and backing parts stay. That is why the result can sound thinner even when the vocal drop is what you wanted. The center mix is there so you can hear which of those centered parts left the other file."
+    },
+    {
+      "id": "no-install",
+      "title": "No install and no graphics card",
+      "body": "This free vocal remover does not upload the song to a server and does not run a trained model on a graphics card. Your browser subtracts and adds the two channels on the device you already have. There is nothing to install and no plug-in. A phone or laptop that can play the song can remove vocals this way; a very long file can still be too much for an older phone's memory, and the tool then stops and says so."
+    },
+    {
+      "id": "which-file",
+      "title": "Which file to sing with",
+      "body": "Sing with the reduced file: the centered lead is quieter and the side-panned instruments remain. Use the center mix only as a check on what left the reduced file. It still holds the singer plus the centered bass and kick, so it is not a clean vocal and not the backing track. Both downloads are WAV files as long as the original."
+    },
+    {
       "id": "audio-example",
       "title": "Hear it on a real song",
       "body": "The demo is \"Goodbye To Spring\" by Josh Woodward, from his 2006 album Only Whispering, used under a [Creative Commons Attribution 4.0 license](https://www.joshwoodward.com/faq). The two processed versions were made with this tool; the original is [unchanged from his site](https://www.joshwoodward.com/song/GoodbyeToSpring).",
