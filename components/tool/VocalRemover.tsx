@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ChangeEvent, type FormEvent } from "react";
+import { SiteEvents } from "@/components/SiteEvents";
+import { track } from "@/lib/shipsite-events";
 import { reduceToWav, ReductionError, type ReductionResult, type Stage, type StemName } from "@/lib/vocal-dsp";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -101,6 +103,8 @@ export default function VocalRemover({ language = "en" }: Props) {
         setResult(res);
         setUrls({ original: URL.createObjectURL(f), reduced: URL.createObjectURL(res.reduced.blob), center: URL.createObjectURL(res.center.blob) });
         setState("done");
+        // The kit's watcher can miss a state change; the completion is posted at the moment it happens.
+        track("task_complete", { operation: "reduce-vocals" });
       } catch (e) {
         if (id !== runId.current) return;
         if (cancelRef.current) {
@@ -272,6 +276,7 @@ export default function VocalRemover({ language = "en" }: Props) {
 
   return (
     <div className="tool ss-tool" id="tool" data-tool data-capability="center-reduction" data-state={state} data-operation="reduce-vocals">
+      <SiteEvents />
       <div className="drop">
         <label
           ref={zoneRef}
@@ -382,7 +387,14 @@ export default function VocalRemover({ language = "en" }: Props) {
                     {s.key === "original" ? (
                       <span className="btn btn-secondary btn-dl btn-dl--off">{ui.toolNoDownload}</span>
                     ) : (
-                      <a className="btn btn-secondary btn-dl" data-download data-shipsite-export="wav" href={s.url} download={downloadName(s.key as StemName)}>
+                      <a
+                        className="btn btn-secondary btn-dl"
+                        data-download
+                        data-shipsite-export="wav"
+                        href={s.url}
+                        download={downloadName(s.key as StemName)}
+                        onClick={() => track("export", { format: "wav" })}
+                      >
                         {ui.download}
                       </a>
                     )}

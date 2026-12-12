@@ -84,8 +84,8 @@ export function Ctas({ ctas }: { ctas: PageContent["ctas"] }) {
 
 /** One table: columns, rows, and the source a row names. */
 export function DataTable({ table }: { table: NonNullable<PageSection["table"]> }) {
-  const sourced = table.rows.some((r) => r.sourceUrl);
-  const checked = sourced ? table.lastCheckedAt : undefined;
+  // A checked date belongs only on a table of outside data that links its source. This site's own
+  // prices and examples never print one, so the date line is not rendered.
   return (
     <div className="table-wrap">
       <table className="data">
@@ -111,7 +111,6 @@ export function DataTable({ table }: { table: NonNullable<PageSection["table"]> 
           ))}
         </tbody>
       </table>
-      {checked ? <p className="checked">Checked <time dateTime={checked}>{checked.slice(0, 10)}</time>.</p> : null}
     </div>
   );
 }

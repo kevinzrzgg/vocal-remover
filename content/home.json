@@ -70,7 +70,7 @@
     {
       "id": "no-install",
       "title": "No install and no graphics card",
-      "body": "This free vocal remover does not upload the song to a server and does not run a trained model on a graphics card. Your browser subtracts and adds the two channels on the device you already have. There is nothing to install and no plug-in. A phone or laptop that can play the song can remove vocals this way; a very long file can still be too much for an older phone's memory, and the tool then stops and says so."
+      "body": "This free vocal remover does not upload the song to a server and does not run a trained model on a graphics card. Your browser subtracts and adds the two channels on the device you already have. There is nothing to install and no plug-in. A phone or laptop that can play the song can remove vocals this way. The arithmetic is the same on every device; only the browser and the file format change."
     },
     {
       "id": "which-file",
@@ -133,7 +133,7 @@
             "sourceUrl": "https://support.audacityteam.org/music/isolating-or-removing-vocals-from-a-song"
           }
         ],
-        "lastCheckedAt": "2026-12-01"
+        "lastCheckedAt": ""
       }
     },
     {
@@ -200,7 +200,7 @@
             "sourceUrl": "https://support.audacityteam.org/music/isolating-or-removing-vocals-from-a-song"
           }
         ],
-        "lastCheckedAt": "2026-12-01"
+        "lastCheckedAt": ""
       }
     },
     {
